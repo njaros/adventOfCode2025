@@ -79,21 +79,21 @@ fn main() {
             if eater != eaten {
                 directory.insert(eaten, eater);
                 let eaten_class = (eq_class.get(&eaten).unwrap()).clone();
-                let mut niktamer = HashSet::<(u64, u64, u64)>::new();
-                let vatefaireencule = eq_class.get(&eater);
-                match vatefaireencule {
+                let mut collector = HashSet::<(u64, u64, u64)>::new();
+                let found_elts = eq_class.get(&eater);
+                match found_elts {
                     None => {panic!()},
-                    Some(fdp) => {
-                        for elt in fdp {
-                            niktamer.insert(*elt);
+                    Some(f) => {
+                        for elt in f {
+                            collector.insert(*elt);
                         }
                     }
                 }
                 eaten_class.iter()
                 .for_each(|to_eat| {
-                    niktamer.insert(*to_eat);
+                    collector.insert(*to_eat);
                 });
-                eq_class.insert(eater, niktamer);
+                eq_class.insert(eater, collector);
                 eq_class.remove(&eaten);
             }
         }
@@ -129,21 +129,21 @@ fn main() {
             if eater != eaten {
                 directory.insert(eaten, eater);
                 let eaten_class = (eq_class.get(&eaten).unwrap()).clone();
-                let mut niktamer = HashSet::<(u64, u64, u64)>::new();
-                let vatefaireencule = eq_class.get(&eater);
-                match vatefaireencule {
+                let mut collector = HashSet::<(u64, u64, u64)>::new();
+                let found_elts = eq_class.get(&eater);
+                match found_elts {
                     None => {panic!()},
-                    Some(fdp) => {
-                        for elt in fdp {
-                            niktamer.insert(*elt);
+                    Some(f) => {
+                        for elt in f {
+                            collector.insert(*elt);
                         }
                     }
                 }
                 eaten_class.iter()
                 .for_each(|to_eat| {
-                    niktamer.insert(*to_eat);
+                    collector.insert(*to_eat);
                 });
-                eq_class.insert(eater, niktamer);
+                eq_class.insert(eater, collector);
                 eq_class.remove(&eaten);
             }
         }
